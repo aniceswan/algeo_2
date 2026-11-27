@@ -1,0 +1,7 @@
+.git
+.env*
+railway-*.env
+railway-seed.tar.gz
+dataset
+src/frontend/node_modules
+src/frontend/dist

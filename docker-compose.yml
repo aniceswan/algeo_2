@@ -1,0 +1,20 @@
+name: eigentsar-integrasi
+
+services:
+  app:
+    build: .
+    image: eigentsar-integrasi:local
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8000"
+    environment:
+      FACE_THRESHOLD: "${FACE_THRESHOLD:-}"
+      JWT_SECRET: "${JWT_SECRET:?JWT_SECRET wajib diisi di .env}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:?ADMIN_EMAIL wajib diisi di .env}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?ADMIN_PASSWORD wajib diisi di .env}"
+    volumes:
+      - type: bind
+        source: "${DATASET_PATH:-./dataset}/train"
+        target: /app/data/dataset/train
+        bind:
+          create_host_path: false

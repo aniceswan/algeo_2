@@ -1,0 +1,8 @@
+/dataset/
+/src/frontend/node_modules/
+/src/frontend/dist/
+/.env
+/.env.*
+/railway-*.env
+/railway-seed.tar.gz
+.DS_Store
